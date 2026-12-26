@@ -1,0 +1,52 @@
+{
+  "name": "pi-sticky-session",
+  "version": "0.1.0",
+  "description": "Keeps a pi session on one account of a gateway such as sub2api, so that its Claude prompt cache is found again",
+  "license": "MIT",
+  "author": "mithyer",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mithyer/pi-sticky-session.git"
+  },
+  "homepage": "https://github.com/mithyer/pi-sticky-session#readme",
+  "bugs": {
+    "url": "https://github.com/mithyer/pi-sticky-session/issues"
+  },
+  "keywords": [
+    "pi-package",
+    "pi",
+    "pi-coding-agent",
+    "extension",
+    "prompt-cache",
+    "sticky-session",
+    "sub2api",
+    "anthropic"
+  ],
+  "files": [
+    "src",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "check": "tsc -p .",
+    "test": "node --test 'test/*.test.ts'"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "1.11.0",
+    "@types/node": "^22.19.0",
+    "typescript": "^5.9.0"
+  }
+}
