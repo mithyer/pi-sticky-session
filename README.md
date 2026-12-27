@@ -11,7 +11,7 @@ A prompt cache belongs to one account. The gateway keeps a session on its accoun
 send that field. sub2api then goes by the text of the message that is marked for the cache, which is another one after every line you
 type. So your next line may be answered from an account that has nothing cached, and the whole conversation is paid for again.
 
-You do not need it with one account, or when pi asks Anthropic directly.
+You do not need it with one account, or when pi asks Anthropic directly, unless you use billion-context ([below](#with-billion-context)).
 
 Measured through such a gateway, 16 sessions at the same time and 72 later calls each: without the extension 8 calls found nothing in the
 cache, with it none.
@@ -19,7 +19,7 @@ cache, with it none.
 ## Install
 
 ```sh
-pi install git:github.com/mithyer/pi-sticky-session@v0.1.0
+pi install git:github.com/mithyer/pi-sticky-session@v0.2.0
 ```
 
 Then start pi again, or type `/reload`. There is nothing to configure. `pi remove git:github.com/mithyer/pi-sticky-session` takes it away.
@@ -35,6 +35,16 @@ It adds one field to requests of the kind `anthropic-messages`:
 - The session id is the random one pi made. Nothing about you or your computer is in the field.
 - Requests to `anthropic.com` and `githubcopilot.com` stay as they are, and so does a `user_id` that is already there.
 - It adds no tool, no command and no text to the prompt.
+
+### With billion-context
+
+While you pause, pi can keep the prompt cache alive: it repeats the last request and asks for one token.
+[billion-context](https://github.com/ranxianglei/billion-context) (seen with 0.1.219) takes a limit of up to 200 tokens in a request with
+tools for a mistake and raises it to the most the model can write. The model then writes a whole answer that nobody reads: 1500 to 2400 tokens
+on average in the sessions we looked at, about half of what such a refresh cost.
+
+So this extension asks for 201 tokens in place of the one, in requests of the kind `anthropic-messages` with tools, whatever their address.
+Without billion-context a refresh costs up to 200 tokens of output more than it has to.
 
 ## Good to know
 
